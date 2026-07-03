@@ -1,0 +1,49 @@
+/* Reset and centering */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #f7fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.textbox-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.red-label {
+    color: #a31d1d; /* Dark red/brown color from printout */
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.thick-red-border {
+    border: 3.5px solid #ff0000; /* Thick red border */
+    padding: 6px 12px;
+    font-size: 18px;
+    width: 250px;
+    outline: none;
+    color: #a31d1d;
+    font-weight: bold;
+}
+
+/* Style the placeholder text */
+.thick-red-border::placeholder {
+    color: #c98a8a; /* Soft reddish-brown placeholder color */
+    opacity: 1; /* Override browser defaults */
+}

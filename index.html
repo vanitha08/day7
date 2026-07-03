@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 7 Coding Practice - Assignment Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">D7</div>
+                <h2>Day 7 Practice</h2>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><button onclick="loadExercise(1)" class="nav-item active" id="nav-ex-1"><span class="badge">Q1</span> Employee Management</button></li>
+                    <li><button onclick="loadExercise(2)" class="nav-item" id="nav-ex-2"><span class="badge">Q2</span> Simple Register Form</button></li>
+                    <li><button onclick="loadExercise(3)" class="nav-item" id="nav-ex-3"><span class="badge">Q3</span> Customer Login Page</button></li>
+                    <li><button onclick="loadExercise(4)" class="nav-item" id="nav-ex-4"><span class="badge">Q4</span> Username Placeholder</button></li>
+                    <li><button onclick="loadExercise(5)" class="nav-item" id="nav-ex-5"><span class="badge">Q5</span> Username Focused</button></li>
+                    <li><button onclick="loadExercise(6)" class="nav-item" id="nav-ex-6"><span class="badge">Q6</span> Password Field (Blue Dots)</button></li>
+                    <li><button onclick="loadExercise(7)" class="nav-item" id="nav-ex-7"><span class="badge">Q7</span> Company Name Datalist</button></li>
+                    <li><button onclick="loadExercise(8)" class="nav-item" id="nav-ex-8"><span class="badge">Q8</span> Product Name + Clear Button</button></li>
+                    <li><button onclick="loadExercise(9)" class="nav-item" id="nav-ex-9"><span class="badge">Q9</span> Whatsapp Number Input</button></li>
+                    <li><button onclick="loadExercise(10)" class="nav-item" id="nav-ex-10"><span class="badge">Q10</span> License Checkbox</button></li>
+                    <li><button onclick="loadExercise(11)" class="nav-item" id="nav-ex-11"><span class="badge">Q11</span> Country Dropdown Select</button></li>
+                    <li><button onclick="loadExercise(12)" class="nav-item" id="nav-ex-12"><span class="badge">Q12</span> Student Registration Table</button></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Built with HTML & CSS</p>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <header class="workspace-header">
+                <div class="title-section">
+                    <h1 id="exercise-title">Question 1: Employee Management System</h1>
+                    <p id="exercise-desc" class="desc-text">Interactive mockups representing pages in the Employee Management System, including an editable mode and grid overview mode.</p>
+                </div>
+                <div class="action-buttons">
+                    <a href="q1.html" id="external-link" target="_blank" class="action-btn primary">Open in New Tab &nearr;</a>
+                </div>
+            </header>
+
+            <div class="content-split">
+                <!-- Preview Panel -->
+                <section class="panel preview-panel">
+                    <div class="panel-header">
+                        <h3>Live Preview</h3>
+                        <div class="badge-live">Active</div>
+                    </div>
+                    <div class="iframe-container">
+                        <iframe id="preview-frame" src="q1.html" title="Exercise Preview"></iframe>
+                    </div>
+                </section>
+
+                <!-- Code Viewer Panel -->
+                <section class="panel code-panel">
+                    <div class="panel-header">
+                        <div class="code-tabs">
+                            <button onclick="switchCodeTab('html')" class="code-tab active" id="tab-html">HTML</button>
+                            <button onclick="switchCodeTab('css')" class="code-tab" id="tab-css">CSS</button>
+                        </div>
+                        <button onclick="copyCode()" class="copy-btn" id="copy-text-btn">Copy Code</button>
+                    </div>
+                    <div class="code-container">
+                        <pre><code id="code-box" class="language-html">Loading source code...</code></pre>
+                    </div>
+                    <div id="cors-warning" class="warning-banner" style="display: none;">
+                        <strong>Note:</strong> Browsers restrict loading local file content (CORS) when running via <code>file://</code> protocol. Please use a local web server (e.g. VS Code Live Server) to inspect source code tabs directly on this dashboard, or open the source files in the project folder.
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const exercises = {
+            1: {
+                title: "Question 1: Employee Management System",
+                desc: "Interactive mockups representing pages in the Employee Management System, including an interactive tab mode and grid overview mode matching the worksheet layout.",
+                html: "q1.html",
+                css: "q1.css"
+            },
+            2: {
+                title: "Question 2: Register Form",
+                desc: "A neat and clean registration form asking for User ID, name, and password with standard aligned labels and border outlines.",
+                html: "q2.html",
+                css: "q2.css"
+            },
+            3: {
+                title: "Question 3: Customer Login Page",
+                desc: "A login form structured inside an HTML Table displaying a double-bordered design layout and green title style.",
+                html: "q3.html",
+                css: "q3.css"
+            },
+            4: {
+                title: "Question 4: User Name Text Box (Placeholder)",
+                desc: "A text field with a thick red outline border showing a light reddish-brown placeholder value.",
+                html: "q4.html",
+                css: "q4.css"
+            },
+            5: {
+                title: "Question 5: User Name Text Box (Focused)",
+                desc: "An empty text field showing a thick red border focused state with a blue cursor cursor blinking.",
+                html: "q5.html",
+                css: "q5.css"
+            },
+            6: {
+                title: "Question 6: Password Text Box",
+                desc: "A password input field showing a thick red outline border and blue mask dots matching the design specification.",
+                html: "q6.html",
+                css: "q6.css"
+            },
+            7: {
+                title: "Question 7: Company Name with Datalist",
+                desc: "An input textbox linked to an HTML5 datalist element suggestion box showing 'Tech Mahindra', 'Tech Sathya', and 'Tech Anand' when matching characters are typed.",
+                html: "q7.html",
+                css: "q7.css"
+            },
+            8: {
+                title: "Question 8: Product Name with Clear 'X'",
+                desc: "An input textbox containing 'Keyboard' and featuring a functional clear 'X' button inside the right-hand boundary to wipe input data.",
+                html: "q8.html",
+                css: "q8.css"
+            },
+            9: {
+                title: "Question 9: Whatsapp Number Input",
+                desc: "A numeric number input showing input spinner buttons aligned alongside a green SVG Whatsapp brand icon.",
+                html: "q9.html",
+                css: "q9.css"
+            },
+            10: {
+                title: "Question 10: License Checkbox",
+                desc: "A custom-styled checked checkbox mimicking Windows native designs showing a blue background fill, white tick, and license label text.",
+                html: "q10.html",
+                css: "q10.css"
+            },
+            11: {
+                title: "Question 11: Country Dropdown Select",
+                desc: "An HTML select element showing dropdown select option lines for 'Please Select', 'India', 'UK', and 'US'.",
+                html: "q11.html",
+                css: "q11.css"
+            },
+            12: {
+                title: "Question 12: Student Registration Form",
+                desc: "A detailed registration table layout set against a vertical gradient background with a black dashed boundary line, including multiple select, checkbox, radio and text area elements.",
+                html: "q12.html",
+                css: "q12.css"
+            }
+        };
+
+        let currentExId = 1;
+        let currentTab = 'html';
+        let cachedCode = { html: '', css: '' };
+
+        function loadExercise(id) {
+            currentExId = id;
+            const ex = exercises[id];
+            
+            // Update UI titles and descriptions
+            document.getElementById('exercise-title').textContent = ex.title;
+            document.getElementById('exercise-desc').textContent = ex.desc;
+            document.getElementById('external-link').href = ex.html;
+            
+            // Set active class in sidebar
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.getElementById('nav-ex-' + id).classList.add('active');
+
+            // Load iframe
+            document.getElementById('preview-frame').src = ex.html;
+
+            // Fetch code contents
+            fetchSourceCode(ex.html, ex.css);
+        }
+
+        function switchCodeTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.code-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('tab-' + tab).classList.add('active');
+            
+            const codeBox = document.getElementById('code-box');
+            codeBox.className = tab === 'html' ? 'language-html' : 'language-css';
+            codeBox.textContent = cachedCode[tab] || 'No source content found.';
+        }
+
+        function fetchSourceCode(htmlFile, cssFile) {
+            const warning = document.getElementById('cors-warning');
+            const codeBox = document.getElementById('code-box');
+            codeBox.textContent = 'Loading source code...';
+            warning.style.display = 'none';
+
+            // Reset cached
+            cachedCode = { html: '', css: '' };
+
+            // Fetch HTML file
+            fetch(htmlFile)
+                .then(res => {
+                    if (!res.ok) throw new Error('File not found');
+                    return res.text();
+                })
+                .then(htmlText => {
+                    cachedCode.html = htmlText;
+                    
+                    // Fetch CSS file
+                    return fetch(cssFile);
+                })
+                .then(res => {
+                    if (!res.ok) throw new Error('File not found');
+                    return res.text();
+                })
+                .then(cssText => {
+                    cachedCode.css = cssText;
+                    
+                    // Display active tab code
+                    codeBox.textContent = cachedCode[currentTab];
+                })
+                .catch(err => {
+                    console.error(err);
+                    warning.style.display = 'block';
+                    codeBox.textContent = `Could not fetch files dynamically. You can access the raw files here:\n- ${htmlFile}\n- ${cssFile}`;
+                    
+                    // Fallback to static text representation
+                    cachedCode.html = `<!-- Please open files in folder or run local server to preview -->\n<!-- File: ${htmlFile} -->`;
+                    cachedCode.css = `/* File: ${cssFile} */`;
+                });
+        }
+
+        function copyCode() {
+            const codeText = document.getElementById('code-box').textContent;
+            navigator.clipboard.writeText(codeText)
+                .then(() => {
+                    const btn = document.getElementById('copy-text-btn');
+                    btn.textContent = 'Copied!';
+                    btn.classList.add('copied');
+                    setTimeout(() => {
+                        btn.textContent = 'Copy Code';
+                        btn.classList.remove('copied');
+                    }, 2000);
+                })
+                .catch(err => {
+                    alert('Failed to copy to clipboard.');
+                });
+        }
+
+        // Initialize with exercise 1 on load
+        window.addEventListener('load', () => {
+            loadExercise(1);
+        });
+    </script>
+</body>
+</html>

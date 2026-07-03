@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 3 - Customer Login Page</title>
+    <link rel="stylesheet" href="q3.css">
+</head>
+<body>
+    <div class="login-container">
+        <h2 class="login-title">Customer Login Page</h2>
+        <form onsubmit="event.preventDefault(); alert('Login Success!');">
+            <table class="login-table">
+                <tr>
+                    <td><label for="custName">Enter your name:</label></td>
+                    <td><input type="text" id="custName" required></td>
+                </tr>
+                <tr>
+                    <td><label for="custPassword">Enter your Password:</label></td>
+                    <td><input type="password" id="custPassword" required></td>
+                </tr>
+                <tr>
+                    <td class="btn-cell"><button type="submit" class="login-btn">Login</button></td>
+                    <td>&nbsp;</td>
+                </tr>
+            </table>
+        </form>
+    </div>
+</body>
+</html>

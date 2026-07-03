@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 2 - Register Form</title>
+    <link rel="stylesheet" href="q2.css">
+</head>
+<body>
+    <div class="form-card">
+        <h2 class="form-title">Fill below form to register</h2>
+        <form id="registerForm" onsubmit="event.preventDefault(); alert('Registration Success!');">
+            <div class="form-table">
+                <div class="form-row">
+                    <label for="userId">Enter your Id:</label>
+                    <div class="input-container">
+                        <input type="text" id="userId" name="userId" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label for="userName">Enter your name:</label>
+                    <div class="input-container">
+                        <input type="text" id="userName" name="userName" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label for="userPassword">Enter your Password:</label>
+                    <div class="input-container">
+                        <input type="password" id="userPassword" name="userPassword" required>
+                    </div>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="register-btn">Register</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

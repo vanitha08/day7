@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 12 - Student Registration Form</title>
+    <link rel="stylesheet" href="q12.css">
+</head>
+<body>
+    <div class="form-wrapper">
+        <h1 class="main-title">Student Registration Form Using Table in HTML</h1>
+        
+        <form class="registration-form" onsubmit="event.preventDefault(); alert('Form submitted successfully!');">
+            <table class="form-table">
+                <!-- First Name -->
+                <tr>
+                    <td class="label-column"><label for="firstName">First Name</label></td>
+                    <td class="input-column">
+                        <input type="text" id="firstName" maxlength="50" placeholder="Ghanendra" required>
+                    </td>
+                    <td class="hint-column">(Max 50 Characters Allowed)</td>
+                </tr>
+
+                <!-- Last Name -->
+                <tr>
+                    <td class="label-column"><label for="lastName">Last Name</label></td>
+                    <td class="input-column">
+                        <input type="text" id="lastName" maxlength="50" placeholder="Yadav" required>
+                    </td>
+                    <td class="hint-column">(Max 50 Characters Allowed)</td>
+                </tr>
+
+                <!-- Email ID -->
+                <tr>
+                    <td class="label-column"><label for="email">Email ID</label></td>
+                    <td class="input-column">
+                        <input type="email" id="email" placeholder="yghanendra@gmail.com" required>
+                    </td>
+                    <td class="hint-column"></td>
+                </tr>
+
+                <!-- Mobile Number -->
+                <tr>
+                    <td class="label-column"><label for="mobile">Mobile Number</label></td>
+                    <td class="input-column">
+                        <input type="text" id="mobile" maxlength="10" placeholder="7842xxxxxx" required>
+                    </td>
+                    <td class="hint-column">(10 Digits Allowed)</td>
+                </tr>
+
+                <!-- Gender -->
+                <tr>
+                    <td class="label-column"><label>Gender</label></td>
+                    <td class="input-column" colspan="2">
+                        <div class="radio-inline">
+                            <label><input type="radio" name="gender" value="Male" checked> Male</label>
+                            <label><input type="radio" name="gender" value="Female"> Female</label>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- Date of Birth (DOB) -->
+                <tr>
+                    <td class="label-column"><label>Date of Birth(DOB)</label></td>
+                    <td class="input-column" colspan="2">
+                        <div class="dob-selects">
+                            <select name="dob-day" aria-label="Day">
+                                <option value="">Day:</option>
+                                <!-- JS can fill this or we can hardcode some options -->
+                                <script>
+                                    for(let i=1; i<=31; i++) {
+                                        document.write(`<option value="${i}">${i}</option>`);
+                                    }
+                                </script>
+                            </select>
+                            <select name="dob-month" aria-label="Month">
+                                <option value="">Month:</option>
+                                <option value="January">January</option>
+                                <option value="February">February</option>
+                                <option value="March">March</option>
+                                <option value="April">April</option>
+                                <option value="May">May</option>
+                                <option value="June">June</option>
+                                <option value="July">July</option>
+                                <option value="August">August</option>
+                                <option value="September">September</option>
+                                <option value="October">October</option>
+                                <option value="November">November</option>
+                                <option value="December">December</option>
+                            </select>
+                            <select name="dob-year" aria-label="Year">
+                                <option value="">Year:</option>
+                                <script>
+                                    const currentYear = new Date().getFullYear();
+                                    for(let i=currentYear; i>=1990; i--) {
+                                        document.write(`<option value="${i}">${i}</option>`);
+                                    }
+                                </script>
+                            </select>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- Address -->
+                <tr>
+                    <td class="label-column"><label for="address">Address</label></td>
+                    <td class="input-column" colspan="2">
+                        <textarea id="address" rows="5" required></textarea>
+                    </td>
+                </tr>
+
+                <!-- City -->
+                <tr>
+                    <td class="label-column"><label for="city">City</label></td>
+                    <td class="input-column">
+                        <input type="text" id="city" placeholder="Bangalore" maxlength="50" required>
+                    </td>
+                    <td class="hint-column">(Max 50 Characters Allowed)</td>
+                </tr>
+
+                <!-- Pin Code -->
+                <tr>
+                    <td class="label-column"><label for="pinCode">Pin Code</label></td>
+                    <td class="input-column">
+                        <input type="text" id="pinCode" placeholder="560068" maxlength="6" required>
+                    </td>
+                    <td class="hint-column">(Max 6 Numbers Allowed)</td>
+                </tr>
+
+                <!-- State -->
+                <tr>
+                    <td class="label-column"><label for="state">State</label></td>
+                    <td class="input-column">
+                        <input type="text" id="state" placeholder="Karnataka" maxlength="50" required>
+                    </td>
+                    <td class="hint-column">(Max 50 Characters Allowed)</td>
+                </tr>
+
+                <!-- Country -->
+                <tr>
+                    <td class="label-column"><label for="country">Country</label></td>
+                    <td class="input-column" colspan="2">
+                        <input type="text" id="country" value="India" required>
+                    </td>
+                </tr>
+
+                <!-- Hobbies -->
+                <tr>
+                    <td class="label-column"><label>Hobbies</label></td>
+                    <td class="input-column" colspan="2">
+                        <div class="checkbox-grid">
+                            <label><input type="checkbox" name="hobbies" value="Drawing"> Drawing</label>
+                            <label><input type="checkbox" name="hobbies" value="Singing"> Singing</label>
+                            <label><input type="checkbox" name="hobbies" value="Dancing"> Dancing</label>
+                            <label><input type="checkbox" name="hobbies" value="Sketching"> Sketching</label>
+                        </div>
+                        <div class="hobby-others">
+                            <label><input type="checkbox" name="hobbies" value="Others"> Others</label>
+                            <input type="text" class="inline-text-input" placeholder="Ex- Teaching" maxlength="50" aria-label="Other hobby details">
+                            <span class="hint-column-inline">(Max 50 Characters Allowed)</span>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- Qualification -->
+                <tr>
+                    <td class="label-column"><label>Qualification</label></td>
+                    <td class="input-column" colspan="2">
+                        <div class="checkbox-vertical">
+                            <label><input type="checkbox" name="qualification" value="10th"> High School(10th)</label>
+                            <label><input type="checkbox" name="qualification" value="12th"> Higher School(12th)</label>
+                            <label><input type="checkbox" name="qualification" value="Graduation"> Graduation(Bachelors)</label>
+                            <label><input type="checkbox" name="qualification" value="PostGraduation"> Post Graduation(Masters)</label>
+                            <label><input type="checkbox" name="qualification" value="Phd"> Phd</label>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- Courses Applied For -->
+                <tr>
+                    <td class="label-column"><label>Courses<br>Applied For</label></td>
+                    <td class="input-column" colspan="2">
+                        <div class="courses-vertical">
+                            <label><input type="radio" name="course" value="BCA"> BCA(Bachelor of Computer Applications)</label>
+                            <label><input type="radio" name="course" value="BCom"> B.Com(Bachelor of Commerce)</label>
+                            <label><input type="radio" name="course" value="BSc"> B.Sc(Bachelor of Science)</label>
+                            <label><input type="radio" name="course" value="BA"> BA(Bachelor of Arts)</label>
+                            <label><input type="radio" name="course" value="MCA"> MCA(Master of Computer Applications)</label>
+                            <label><input type="radio" name="course" value="MCom"> M.Com(Master of Commerce)</label>
+                            <label><input type="radio" name="course" value="MSc"> M.Sc(Master of Science)</label>
+                            <label><input type="radio" name="course" value="MA"> MA(Master of Arts)</label>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- Buttons -->
+                <tr>
+                    <td colspan="3" class="buttons-cell">
+                        <button type="submit" class="form-btn submit-btn">Submit</button>
+                        <button type="reset" class="form-btn reset-btn">Reset</button>
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>
+</body>
+</html>

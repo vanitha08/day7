@@ -1,0 +1,84 @@
+/* Reset and baseline styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #f7fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.login-container {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    max-width: 480px;
+    width: 100%;
+}
+
+.login-title {
+    color: #1b8a1b; /* Green title as in the printout */
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    font-family: "Georgia", serif;
+}
+
+/* Double-bordered table layout */
+.login-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+}
+
+.login-table td {
+    border: 3px double #666666; /* Double borders exactly like in the document */
+    padding: 8px 12px;
+    vertical-align: middle;
+}
+
+.login-table label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333333;
+}
+
+.login-table input {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid #aaa;
+    border-radius: 2px;
+    font-size: 14px;
+    outline: none;
+}
+
+.login-table input:focus {
+    border-color: #1b8a1b;
+}
+
+.btn-cell {
+    text-align: left;
+}
+
+.login-btn {
+    background-color: #f8f9fa;
+    border: 1px solid #777777;
+    color: #222222;
+    padding: 4px 14px;
+    border-radius: 3px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.login-btn:hover {
+    background-color: #e9ecef;
+}

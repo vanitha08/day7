@@ -1,0 +1,472 @@
+/* Reset and base styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f0f4f8;
+    color: #333;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* Control Panel for Demo */
+.demo-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.control-btn {
+    background-color: #ffffff;
+    border: 2px solid #0056b3;
+    color: #0056b3;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.control-btn:hover {
+    background-color: #e6f0fa;
+    transform: translateY(-2px);
+}
+
+.control-btn.active {
+    background-color: #0056b3;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 86, 179, 0.3);
+}
+
+/* View Containers */
+.view-container {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.view-container.active {
+    display: block;
+    opacity: 1;
+}
+
+/* Device Mockup (Interactive view) */
+.device-mockup {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    max-width: 800px;
+    margin: 0 auto;
+    border: 1px solid #dcdcdc;
+}
+
+/* App Header Styling (similar to Q1 wireframe) */
+.app-header {
+    background-color: #fdfdfd;
+    border-bottom: 2px solid #e0e0e0;
+    padding: 20px;
+    text-align: center;
+}
+
+.app-header h1 {
+    color: #a31d1d; /* Red title as in the printout */
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 15px;
+}
+
+.app-nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    color: #0066cc;
+    text-decoration: underline;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+    color: #004499;
+    background-color: #f0f7ff;
+    text-decoration: none;
+}
+
+.nav-link.active {
+    background-color: #e0f0ff;
+    color: #004499;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* App Content Area */
+.app-content {
+    padding: 30px 40px;
+    min-height: 300px;
+}
+
+.tab-pane {
+    display: none;
+}
+
+.tab-pane.active {
+    display: block;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Text and Headings */
+.tab-pane h2 {
+    color: #222;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    border-left: 4px solid #a31d1d;
+    padding-left: 10px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 15px;
+}
+
+.welcome-section {
+    text-align: center;
+    padding: 40px 0;
+}
+
+/* Content Boxes (About tab) */
+.content-box {
+    background: #f9f9f9;
+    border: 1px solid #e2e8f0;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.content-box h3 {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 10px;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.content-box p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #4a5568;
+    text-align: justify;
+}
+
+/* Form Styles */
+.form-container {
+    background-color: #fafafa;
+    border: 1px solid #eaeaea;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.form-group-info {
+    display: flex;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.form-group-info .label {
+    font-weight: bold;
+    width: 140px;
+    color: #555;
+}
+
+.form-group-info .value {
+    color: #333;
+}
+
+.system-form {
+    max-width: 500px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 5px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #444;
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group textarea {
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #0066cc;
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.15);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.radio-group-container {
+    display: flex;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 20px;
+}
+
+.radio-group-container label {
+    margin-bottom: 0;
+}
+
+.radio-options {
+    display: flex;
+    gap: 15px;
+}
+
+.radio-options label {
+    font-weight: normal;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.form-actions {
+    margin-top: 24px;
+    text-align: right;
+}
+
+.submit-btn {
+    background-color: #333333;
+    color: #ffffff;
+    border: 1px solid #333;
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.submit-btn:hover {
+    background-color: #555555;
+    border-color: #555555;
+}
+
+/* ======================================================== */
+/* GRID MODE STYLING (To replicate the printout precisely) */
+/* ======================================================== */
+.grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 25px;
+    justify-content: center;
+}
+
+@media (min-width: 1024px) {
+    .grid-layout {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    /* Make the last few cards align properly */
+    .grid-layout > :nth-child(4) {
+        grid-column: 1 / span 1.5;
+    }
+    .grid-layout > :nth-child(5) {
+        grid-column: 2.5 / span 1.5;
+    }
+}
+
+.static-frame {
+    background: #ffffff;
+    border: 1.5px solid #000080; /* Blue border as shown in Q1 frame outline */
+    border-radius: 0px; /* Sharp corners like the wireframe document */
+    padding: 15px;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.app-header-static {
+    border-bottom: 1px solid #777;
+    padding-bottom: 8px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.system-title {
+    color: #a31d1d;
+    font-weight: bold;
+    font-size: 12px;
+    display: block;
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+}
+
+.static-nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    font-size: 11px;
+    color: #0066cc;
+    text-decoration: underline;
+}
+
+.static-nav span {
+    cursor: default;
+}
+
+.static-body {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    font-size: 13px;
+}
+
+.static-body h3 {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.static-field {
+    text-align: left;
+    width: 100%;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.static-about-section {
+    text-align: left;
+    width: 100%;
+}
+
+.static-about-section h4 {
+    text-decoration: underline;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.about-desc {
+    font-size: 11px;
+    line-height: 1.4;
+    color: #333;
+}
+
+.text-justify {
+    text-align: justify;
+}
+
+/* Static Form Fields (looks like hand-drawn/wireframe line boxes) */
+.static-form {
+    width: 100%;
+    text-align: left;
+}
+
+.static-input-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.static-input-row label {
+    width: 75px;
+    font-size: 12px;
+}
+
+.input-line {
+    flex-grow: 1;
+    height: 20px;
+    border: 1px solid #444;
+    background: #fff;
+}
+
+.input-row-space {
+    height: 8px;
+}
+
+.static-radio-row {
+    display: flex;
+    align-items: center;
+    font-size: 11px;
+    gap: 10px;
+}
+
+.static-radio-row label {
+    width: 75px;
+    font-size: 12px;
+}
+
+.radio-circle {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border: 1px solid #333;
+    border-radius: 50%;
+    vertical-align: middle;
+    margin-right: 2px;
+}
+
+.static-btn-container {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.static-btn {
+    display: inline-block;
+    border: 1px solid #000;
+    border-radius: 4px;
+    padding: 3px 12px;
+    font-size: 11px;
+    background: #f0f0f0;
+}

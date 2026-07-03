@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 8 - Product Name with Clear Button</title>
+    <link rel="stylesheet" href="q8.css">
+</head>
+<body>
+    <div class="textbox-container">
+        <label class="normal-label" for="productInput">Product Name</label>
+        <div class="input-wrapper">
+            <input type="text" id="productInput" value="Keyboard">
+            <button type="button" class="clear-btn" onclick="clearInput()" aria-label="Clear input">&times;</button>
+        </div>
+    </div>
+
+    <script>
+        function clearInput() {
+            const input = document.getElementById('productInput');
+            input.value = '';
+            input.focus();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 1 - Employee Management System</title>
+    <link rel="stylesheet" href="q1.css">
+</head>
+<body>
+    <div class="container">
+        <!-- View Toggle for Demo -->
+        <div class="demo-controls">
+            <button id="btn-interactive" class="control-btn active" onclick="setViewMode('interactive')">Interactive Demo</button>
+            <button id="btn-grid" class="control-btn" onclick="setViewMode('grid')">Show All Views (Grid)</button>
+        </div>
+
+        <!-- INTERACTIVE MODE -->
+        <div id="interactive-view" class="view-container active">
+            <div class="device-mockup">
+                <header class="app-header">
+                    <h1>EMPLOYEE MANAGEMENT SYSTEM</h1>
+                    <nav class="app-nav">
+                        <a href="#" onclick="showTab('home', event)" class="nav-link active">Home</a>
+                        <a href="#" onclick="showTab('about', event)" class="nav-link">About</a>
+                        <a href="#" onclick="showTab('contact', event)" class="nav-link">Contact</a>
+                        <a href="#" onclick="showTab('login', event)" class="nav-link">Login</a>
+                        <a href="#" onclick="showTab('register', event)" class="nav-link">Register</a>
+                    </nav>
+                </header>
+
+                <main class="app-content">
+                    <!-- Home Tab -->
+                    <div id="tab-home" class="tab-pane active">
+                        <div class="welcome-section">
+                            <h2>Welcome To Home Page</h2>
+                            <p class="subtitle">Use the navigation menu above to browse the system.</p>
+                        </div>
+                    </div>
+
+                    <!-- About Tab -->
+                    <div id="tab-about" class="tab-pane">
+                        <h2>Welcome To About Us....Page</h2>
+                        <div class="content-box">
+                            <h3>About</h3>
+                            <p>Spring Boot is a project that is built on the top of the Spring Framework. It provides an easier and faster way to set up, configure, and run both simple and web-based applications.</p>
+                        </div>
+                    </div>
+
+                    <!-- Contact Tab -->
+                    <div id="tab-contact" class="tab-pane">
+                        <h2>Welcome To Contact Page</h2>
+                        <div class="form-container">
+                            <div class="form-group-info">
+                                <span class="label">Mobile:</span>
+                                <span class="value">+1 (555) 019-2834</span>
+                            </div>
+                            <div class="form-group-info">
+                                <span class="label">Website Name:</span>
+                                <span class="value"><a href="https://example.com" target="_blank">www.employeemanagement.com</a></span>
+                            </div>
+                            <div class="form-group-info">
+                                <span class="label">mail-id:</span>
+                                <span class="value">contact@employeemanagement.com</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Login Tab -->
+                    <div id="tab-login" class="tab-pane">
+                        <h2>Employee Login Form</h2>
+                        <form class="system-form" onsubmit="event.preventDefault(); alert('Login submitted successfully!');">
+                            <div class="form-group">
+                                <label for="login-name">Name:</label>
+                                <input type="text" id="login-name" required placeholder="Enter name">
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password">Password:</label>
+                                <input type="password" id="login-password" required placeholder="Enter password">
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="submit-btn">Login</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Register Tab -->
+                    <div id="tab-register" class="tab-pane">
+                        <h2>Employee Registartion Form</h2>
+                        <form class="system-form" onsubmit="event.preventDefault(); alert('Registration submitted successfully!');">
+                            <div class="form-group">
+                                <label for="reg-name">Name:</label>
+                                <input type="text" id="reg-name" required placeholder="Enter your name">
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-password">Password:</label>
+                                <input type="password" id="reg-password" required placeholder="Enter password">
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-email">Email:</label>
+                                <input type="email" id="reg-email" required placeholder="Enter email address">
+                            </div>
+                            <div class="form-group radio-group-container">
+                                <label>Gender:</label>
+                                <div class="radio-options">
+                                    <label><input type="radio" name="gender" value="male" checked> Male</label>
+                                    <label><input type="radio" name="gender" value="female"> Female</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-mobile">Mobile No:</label>
+                                <input type="tel" id="reg-mobile" required placeholder="Enter mobile number">
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-address">Address:</label>
+                                <textarea id="reg-address" required placeholder="Enter your address"></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="submit-btn">Register</button>
+                            </div>
+                        </form>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- GRID MODE (depicting the layout in assignment paper) -->
+        <div id="grid-view" class="view-container grid-layout">
+            <!-- Frame 1: Home -->
+            <div class="static-frame">
+                <header class="app-header-static">
+                    <span class="system-title">EMPLOYEE MANAGEMENT SYSTEM</span>
+                    <div class="static-nav">
+                        <span>About</span>
+                        <span>Contact</span>
+                        <span>Login</span>
+                        <span>Register</span>
+                    </div>
+                </header>
+                <div class="static-body">
+                    <h3>Welcome To Home Page</h3>
+                </div>
+            </div>
+
+            <!-- Frame 2: Contact -->
+            <div class="static-frame">
+                <header class="app-header-static">
+                    <span class="system-title">EMPLOYEE MANAGEMENT SYSTEM</span>
+                    <div class="static-nav">
+                        <span>About</span>
+                        <span>Contact</span>
+                        <span>Login</span>
+                        <span>Register</span>
+                    </div>
+                </header>
+                <div class="static-body">
+                    <h3>Welcome To Contact Page</h3>
+                    <p class="static-field">Mobile:</p>
+                    <p class="static-field">Website Name:</p>
+                    <p class="static-field">mail-id:</p>
+                </div>
+            </div>
+
+            <!-- Frame 3: About -->
+            <div class="static-frame">
+                <header class="app-header-static">
+                    <span class="system-title">EMPLOYEE MANAGEMENT SYSTEM</span>
+                    <div class="static-nav">
+                        <span>About</span>
+                        <span>Contact</span>
+                        <span>Login</span>
+                        <span>Register</span>
+                    </div>
+                </header>
+                <div class="static-body">
+                    <h3>Welcome To About Us....Page</h3>
+                    <div class="static-about-section">
+                        <h4>About</h4>
+                        <p class="about-desc text-justify">Spring Boot is a project that is built on the top of the Spring Framework. It provides an easier and faster way to set up, configure, and run both simple and web-based applications.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Frame 4: Login -->
+            <div class="static-frame">
+                <header class="app-header-static">
+                    <span class="system-title">EMPLOYEE MANAGEMENT SYSTEM</span>
+                    <div class="static-nav">
+                        <span>About</span>
+                        <span>Contact</span>
+                        <span>Login</span>
+                        <span>Register</span>
+                    </div>
+                </header>
+                <div class="static-body">
+                    <h3>Employee Login Form</h3>
+                    <div class="static-form">
+                        <div class="static-input-row">
+                            <label>Name:</label>
+                            <div class="input-line"></div>
+                        </div>
+                        <div class="input-row-space"></div>
+                        <div class="static-input-row">
+                            <label>Password:</label>
+                            <div class="input-line"></div>
+                        </div>
+                        <div class="static-btn-container">
+                            <span class="static-btn">Login</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Frame 5: Register -->
+            <div class="static-frame">
+                <header class="app-header-static">
+                    <span class="system-title">EMPLOYEE MANAGEMENT SYSTEM</span>
+                    <div class="static-nav">
+                        <span>About</span>
+                        <span>Contact</span>
+                        <span>Login</span>
+                        <span>Register</span>
+                    </div>
+                </header>
+                <div class="static-body">
+                    <h3>Employee Registartion Form</h3>
+                    <div class="static-form">
+                        <div class="static-input-row">
+                            <label>Name:</label>
+                            <div class="input-line"></div>
+                        </div>
+                        <div class="input-row-space"></div>
+                        <div class="static-input-row">
+                            <label>Password:</label>
+                            <div class="input-line"></div>
+                        </div>
+                        <div class="input-row-space"></div>
+                        <div class="static-input-row">
+                            <label>Email:</label>
+                            <div class="input-line"></div>
+                        </div>
+                        <div class="input-row-space"></div>
+                        <div class="static-radio-row">
+                            <label>Gender:</label>
+                            <span><span class="radio-circle"></span> Male</span>
+                            <span><span class="radio-circle"></span> Female</span>
+                        </div>
+                        <div class="input-row-space"></div>
+                        <div class="static-input-row">
+                            <label>Mobile No:</label>
+                            <div class="input-line"></div>
+                        </div>
+                        <div class="input-row-space"></div>
+                        <div class="static-input-row">
+                            <label>Address:</label>
+                            <div class="input-line"></div>
+                        </div>
+                        <div class="static-btn-container">
+                            <span class="static-btn">Register</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabId, event) {
+            if (event) event.preventDefault();
+            
+            // Remove active classes
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-pane').forEach(pane => {
+                pane.classList.remove('active');
+            });
+
+            // Set active classes
+            const targetLink = Array.from(document.querySelectorAll('.nav-link')).find(link => link.textContent.toLowerCase() === tabId);
+            if (targetLink) targetLink.classList.add('active');
+
+            const targetPane = document.getElementById('tab-' + tabId);
+            if (targetPane) targetPane.classList.add('active');
+        }
+
+        function setViewMode(mode) {
+            document.querySelectorAll('.control-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.view-container').forEach(view => view.classList.remove('active'));
+
+            if (mode === 'interactive') {
+                document.getElementById('btn-interactive').classList.add('active');
+                document.getElementById('interactive-view').classList.add('active');
+            } else {
+                document.getElementById('btn-grid').classList.add('active');
+                document.getElementById('grid-view').classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
